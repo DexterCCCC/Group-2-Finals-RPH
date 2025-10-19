@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinto Art Museum - About</title>
+     <link rel="web icon" href="Black White Minimalist Professional Initial Logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .serif {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #1e293b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #fffbeb;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            max-width: 512px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 64px 24px;
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 24px;
+        }
+
+        .about p {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 768px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        /* Collections Grid */
+        .collections {
+            margin-bottom: 64px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px 24px 0;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .card-content {
+            padding: 0 24px 24px;
+        }
+
+        .card-content p {
+            color: #64748b;
+        }
+
+        /* Team Section */
+        .team-card {
+            text-align: center;
+        }
+
+        .team-card .card-content {
+            padding: 24px;
+        }
+
+        .team-img {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            object-fit: cover;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .team-title {
+            color: #d97706;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .team-desc {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* Visit Info */
+        .visit-card {
+            background-color: #f8fafc;
+            text-align: center;
+        }
+
+        .visit-content {
+            padding: 32px;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .visit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .visit-info h3 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .visit-info p {
+            color: #64748b;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer h3, .footer h4 {
+            margin-bottom: 1rem;
+        }
+        
+        .footer h3 {
+            font-size: 1.25rem;
+        }
+        
+        .footer h4 {
+            font-weight: 600;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #d1d5db;
+        }
+        
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .container {
+                padding: 48px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-container">
+            <span class="badge">2017</span>
+            <h1 class="serif"> Pinto Art Museum</h1>
+            <p>Discover ALL Museum</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <div class="about">
+            <h2 class="section-title serif">About Us</h2>
+            <p>
+                We made this for our finals to make Virtual Museum
+            </p>
+        </div>
+
+        <!-- Collections Section -->
+       
+
+        <!-- Team Section -->
+        <!-- Team Section -->
+<div class="team">
+    <h2 class="section-title serif" style="text-align: center; margin-bottom: 32px;">Meet Our Team</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 24px;">
+        <!-- Team member 1 -->
+        <div class="card team-card">
+            <div class="card-content">
+                <!-- No image tag -->
+                <h3 class="team-name serif">Charles D. De Vega</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <!-- Team member 2 -->
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Dexter Castañeda</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <!-- Team member 3 -->
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Kim Dela Torre</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <!-- Add seven more empty team cards with placeholder names/titles -->
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Maria Angelica Dula</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Maraiane Dela Calzada</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Mark Wesley</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Momar Gentilezo</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Pharrel De Guzman</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Reginald Louis Cruz</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+        <div class="card team-card">
+            <div class="card-content">
+                <h3 class="team-name serif">Reign Louise</h3>
+                <p class="team-title"></p>
+                <p class="team-desc"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Visit Info -->
+        
+    <!-- Footer -->
+    <footer class="footer">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Virtual Museum Group 2. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Video Background Button</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #222;
+    position: relative;
+  }
+  /* Background video styling */
+  #background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100vh;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  /* Centered container for button */
+  .container {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .video-btn {
+    position: relative;
+    width: 250px;
+    height: 80px;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    background: transparent;
+  }
+  .video-btn video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .video-btn span {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* Optional hover effect - darken video inside button */
+  .video-btn:hover video {
+    filter: brightness(70%);
+  }
+</style>
+</head>
+<body>
+
+<!-- Background video covering body -->
+<video autoplay muted loop playsinline id="background-video">
+  <source src="videoplayback.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
+<div class="container">
+  <button class="video-btn">
+    <video autoplay muted loop playsinline>
+      <source src="videoplayback.mp4" type="video/webm" />
+      <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <span>Click Me</span>
+  </button>
+</div>
+
+<script>
+  const videoBtn = document.querySelector('.video-btn');
+  videoBtn.addEventListener('click', () => {
+    // Navigate to another page (change URL as needed)
+    window.location.href = 'https://example.com';
+  });
+</script>
+
+</body>
+</html>

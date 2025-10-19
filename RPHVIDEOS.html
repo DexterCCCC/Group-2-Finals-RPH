@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Museum</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f4f4f9;
+            color: #333;
+        }
+        header {
+            background: #2a2a72;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: 0.1rem;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: inset 0 0 0 1000px rgba(42,42,114,0.6);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        .exhibits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .exhibit-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .exhibit-card:hover {
+            transform: translateY(-8px);
+        }
+        .exhibit-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        .exhibit-info {
+            padding: 1rem;
+        }
+        .exhibit-info h3 {
+            margin: 0 0 0.5rem;
+            font-weight: 600;
+        }
+        .exhibit-info p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        /* Video Gallery */
+        .video-gallery {
+            max-width: 900px;
+            margin: 2rem auto 4rem;
+            text-align: center;
+        }
+        .video-gallery h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2a2a72;
+        }
+        .video-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+            gap: 1rem;
+        }
+        .video-thumb {
+            cursor: pointer;
+            border: 1px solid #ddd;
+            padding: 0.5rem;
+            border-radius: 6px;
+            background: white;
+            transition: transform 0.2s ease;
+        }
+        .video-thumb:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+        .video-thumb img {
+            width: 100%;
+            border-radius: 4px;
+        }
+        .video-thumb p {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #2a2a72;
+        }
+        /* Modal for video playback */
+        .video-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+        .video-content {
+            position: relative;
+            width: 80%;
+            max-width: 720px;
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #video-player {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .video-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            z-index: 2100;
+        }
+        /* Existing styling for event-highlight and btn */
+        .event-highlight {
+            background: #2a2a72;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin: 3rem 0;
+        }
+        .event-highlight h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .event-highlight p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .btn {
+            background: #fcbf49;
+            color: #2a2a72;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background: #f2a900;
+            color: white;
+        }
+        footer {
+            padding: 1rem;
+            background: #1f1f58;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #fcbf49;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        /* Lightbox modal for exhibit images */
+        .lightbox-modal {
+          display: none;
+          position: fixed;
+          z-index: 1000;
+          left: 0; top: 0;
+          width: 100%; height: 100%;
+          background-color: rgba(0,0,0,0.8);
+          align-items: center;
+          justify-content: center;
+        }
+        .lightbox-modal img {
+          max-width: 90%;
+          max-height: 80%;
+          border-radius: 8px;
+          box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        .lightbox-close {
+          position: absolute;
+          top: 2rem;
+          right: 2rem;
+          color: white;
+          font-size: 2rem;
+          font-weight: bold;
+          cursor: pointer;
+          user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <header>Museum Title</header>
+
+    <section class="hero">
+        <h1>Discover the Mysteries of Art & History</h1>
+        <p>Explore exquisite exhibits that span centuries, bringing culture and creativity to life.</p>
+        <a href="#exhibits" class="btn">Explore Exhibits</a>
+    </section>
+
+    <section class="exhibits" id="exhibits">
+        <div class="exhibit-card">
+            <img src="https://images.unsplash.com/photo-1522098543979-ffc7f79d9a1d?auto=format&fit=crop&w=400&q=80" alt="Ancient Greek Vase" class="exhibit-img" />
+            <div class="exhibit-info">
+                <h3>Ancient Greek Vase</h3>
+                <p>A beautifully preserved vase from ancient Greece, depicting mythological scenes.</p>
+            </div>
+        </div>
+        <div class="exhibit-card">
+            <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=400&q=80" alt="Modern Art Sculpture" class="exhibit-img" />
+            <div class="exhibit-info">
+                <h3>Modern Art Sculpture</h3>
+                <p>Explore contemporary forms and textures in this award-winning sculpture.</p>
+            </div>
+        </div>
+        <div class="exhibit-card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80" alt="Historic Manuscript" class="exhibit-img" />
+            <div class="exhibit-info">
+                <h3>Historic Manuscript</h3>
+                <p>An ancient manuscript revealing the cultural heritage and stories of past centuries.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-gallery" id="videos">
+        <h2>Video Gallery</h2>
+        <div class="video-thumbnails">
+            <div class="video-thumb" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+                <img src="https://img.youtube.com/vi/YE7VzlLtp-4/mqdefault.jpg" alt="History Documentary Thumbnail" />
+                <p>History Documentary</p>
+            </div>
+            <div class="video-thumb" data-video="https://www.w3schools.com/html/movie.mp4">
+                <img src="https://img.youtube.com/vi/bk7McNUjWgw/mqdefault.jpg" alt="Art Masterclass Thumbnail" />
+                <p>Art Masterclass</p>
+            </div>
+            <div class="video-thumb" data-video="https://interactive-examples.mdn.mozilla.net/media/examples/flower.webm">
+                <img src="https://img.youtube.com/vi/aqz-KE-bpKQ/mqdefault.jpg" alt="Museum Tour Thumbnail" />
+                <p>Museum Tour</p>
+            </div>
+            <div class="video-thumb" data-video="https://samplelib.com/lib/preview/mp4/sample-5s.mp4">
+                <img src="https://img.youtube.com/vi/_4j2v65jSRk/mqdefault.jpg" alt="Restoration Process Thumbnail" />
+                <p>Restoration Process</p>
+            </div>
+            <div class="video-thumb" data-video="https://sample-videos.com/video123/mp4/240/big_buck_bunny_240p_1mb.mp4">
+                <img src="https://img.youtube.com/vi/aqz-KE-bpKQ/mqdefault.jpg" alt="Exhibit Highlights Thumbnail" />
+                <p>Exhibit Highlights</p>
+            </div>
+            <div class="video-thumb" data-video="https://sample-videos.com/video123/mp4/240/big_buck_bunny_240p_1mb.mp4">
+                <img src="https://img.youtube.com/vi/YE7VzlLtp-4/mqdefault.jpg" alt="Expert Talk Thumbnail" />
+                <p>Expert Talk</p>
+            </div>
+            <div class="video-thumb" data-video="https://interactive-examples.mdn.mozilla.net/media/examples/flower.webm">
+                <img src="https://img.youtube.com/vi/bk7McNUjWgw/mqdefault.jpg" alt="Art Analysis Thumbnail" />
+                <p>Art Analysis</p>
+            </div>
+            <div class="video-thumb" data-video="https://www.w3schools.com/html/movie.mp4">
+                <img src="https://img.youtube.com/vi/bk7McNUjWgw/mqdefault.jpg" alt="History Discussion Thumbnail" />
+                <p>History Discussion</p>
+            </div>
+            <div class="video-thumb" data-video="https://samplelib.com/lib/preview/mp4/sample-5s.mp4">
+                <img src="https://img.youtube.com/vi/_4j2v65jSRk/mqdefault.jpg" alt="Virtual Tour Thumbnail" />
+                <p>Virtual Tour</p>
+            </div>
+            <div class="video-thumb" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+                <img src="https://img.youtube.com/vi/YE7VzlLtp-4/mqdefault.jpg" alt="Culture Exploration Thumbnail" />
+                <p>Culture Exploration</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Museum Title. All rights reserved. |
+        Quick Links:
+        <a href="#exhibits">Exhibits</a> |
+        <a href="#videos">Videos</a> |
+        <a href="#">About Us</a> |
+        <a href="#">Contact</a>
+    </footer>
+
+    <!-- Lightbox modal for exhibit images -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Expanded exhibit image" />
+    </div>
+
+    <!-- Video modal -->
+    <div id="video-modal" class="video-modal">
+        <div class="video-content">
+            <span id="video-close" class="video-close">&times;</span>
+            <video id="video-player" controls autoplay>
+                <source src="" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for Explore Exhibits button
+        document.querySelector('.btn[href="#exhibits"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#exhibits').scrollIntoView({behavior: 'smooth'});
+        });
+
+        // Lightbox modal script for exhibit images
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('.exhibit-img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxModal.style.display = 'flex';
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightboxModal.style.display = 'none';
+        });
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                lightboxModal.style.display = 'none';
+            }
+        });
+
+        // Video modal script
+        const videoModal = document.getElementById('video-modal');
+        const videoPlayer = document.getElementById('video-player');
+        const videoClose = document.getElementById('video-close');
+
+        document.querySelectorAll('.video-thumb').forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                const videoSrc = thumb.getAttribute('data-video');
+                videoPlayer.src = videoSrc;
+                videoModal.style.display = 'flex';
+                videoPlayer.play();
+            });
+        });
+
+        videoClose.addEventListener('click', () => {
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            videoModal.style.display = 'none';
+        });
+
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoPlayer.pause();
+                videoPlayer.src = '';
+                videoModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
